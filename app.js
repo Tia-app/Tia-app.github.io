@@ -27,26 +27,5 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
  d.querySelectorAll("[data-smart-download-note]").forEach(function(p){p.textContent=note});
  // Dispatch a local conversion event only. No cookie, identifier or network request is used.
  d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-tia-track]");if(!a)return;try{w.dispatchEvent(new CustomEvent("tia:conversion",{detail:{event:a.getAttribute("data-tia-track"),platform:a.getAttribute("data-tia-platform")||platform}}))}catch(_){}});
- var tour=d.querySelector("[data-product-tour]");if(!tour)return;
- var slides=[
- {img:"/shot-hero-chats.svg",altFa:"گفتگوها و استوری‌ها در تیا",altEn:"Chats and stories in TIA",kFa:"گفتگوها",kEn:"Conversations",hFa:"گفتگوها در یک نگاه",hEn:"Every conversation at a glance",pFa:"چت‌ها، گروه‌ها و استوری‌ها را در یک فضای منظم دنبال کن.",pEn:"Keep chats, groups and stories together in one organized space."},
- {img:"/shot-ai-summary.svg",altFa:"خلاصه و ترجمه در دستیار تیا",altEn:"Summary and translation in TIA",kFa:"دستیار هوشمند",kEn:"AI assistant",hFa:"از پیام‌های بلند، نکته‌های مهم را بیرون بکش",hEn:"Find the key points in long conversations",pFa:"گفتگو را خلاصه کن و بدون خواندن تک‌تک پیام‌ها از موضوع جا نمان.",pEn:"Summarize a conversation and catch up without reading every message."},
- {img:"/shot-channels.svg",altFa:"نمای کانال‌های تیا",altEn:"TIA channels screen",kFa:"کانال‌ها",kEn:"Channels",hFa:"کانال‌ها و خبرها را دنبال کن",hEn:"Follow channels and updates",pFa:"پست‌ها را ببین و محتوای مهم را در دسترس نگه دار.",pEn:"Browse channel posts and keep important updates close."},
- {img:"/shot-story.svg",altFa:"نمای استوری در تیا",altEn:"Stories in TIA",kFa:"استوری",kEn:"Stories",hFa:"لحظه‌هایت را به اشتراک بگذار",hEn:"Share your moments",pFa:"استوری بگذار، واکنش بگیر و با دنبال‌کننده‌ها در ارتباط بمان.",pEn:"Post stories, get reactions and stay connected with followers."},
- {img:"/windows-ai.svg",altFa:"نسخه‌ی ویندوز تیا و دستیار هوشمند",altEn:"TIA for Windows with its assistant",kFa:"ویندوز",kEn:"Windows",hFa:"روی کامپیوتر هم همراهت است",hEn:"TIA is ready on your computer too",pFa:"نسخه‌ی ویندوز را نصب کن و در کنار موبایل، روی دسکتاپ هم ادامه بده.",pEn:"Install the Windows version and continue on desktop as well as mobile."}
- ];
- var image=tour.querySelector("[data-tour-image]"),counter=tour.querySelector("[data-tour-counter]"),kicker=tour.querySelector("[data-tour-kicker]"),step=tour.querySelector("[data-tour-step]"),heading=tour.querySelector("[data-tour-heading]"),desc=tour.querySelector("[data-tour-description]"),progress=tour.querySelector("[data-tour-progress]"),status=tour.querySelector("[data-tour-status]"),play=tour.querySelector("[data-tour-play]");
- var index=0,playing=false,elapsed=0,timer=null;
- var msg=lang==="en"?{play:"Play 30-second tour",pause:"Pause tour",done:"Tour complete. Press play to watch again.",ready:"Press play to begin. Each screen stays for 6 seconds.",paused:"Tour paused."}:{play:"پخش معرفی ۳۰ ثانیه‌ای",pause:"توقف معرفی",done:"معرفی تمام شد؛ برای تماشای دوباره پخش را بزن.",ready:"برای شروع، پخش را بزن. هر نما ۶ ثانیه نمایش داده می‌شود.",paused:"معرفی متوقف شد."};
- function render(){var s=slides[index];if(image){image.src=s.img;image.alt=lang==="en"?s.altEn:s.altFa}if(counter)counter.textContent=String(index+1).padStart(2,"0")+" / 05";if(kicker)kicker.textContent=lang==="en"?s.kEn:s.kFa;if(step)step.textContent=lang==="en"?"Step "+(index+1)+" · 6 seconds":"مرحله "+(index+1)+" · ۶ ثانیه";if(heading)heading.textContent=lang==="en"?s.hEn:s.hFa;if(desc)desc.textContent=lang==="en"?s.pEn:s.pFa;if(progress)progress.style.width=(playing?Math.min(100,elapsed/30000*100):0)+"%"}
- function stop(message){playing=false;if(timer)w.clearInterval(timer);timer=null;elapsed=0;if(play){play.textContent=msg.play;play.setAttribute("aria-pressed","false")}if(status)status.textContent=message||msg.paused;if(progress)progress.style.width="0%"}
- function nextFrame(){if(index===slides.length-1){index=0;stop(msg.done);render();return}index++;render()}
- function tick(){elapsed+=100;if(elapsed%6000===0)nextFrame();if(playing&&progress)progress.style.width=Math.min(100,elapsed/30000*100)+"%"}
- function start(){if(playing)return;playing=true;elapsed=0;if(play){play.textContent=msg.pause;play.setAttribute("aria-pressed","true")}if(status)status.textContent="";render();timer=w.setInterval(tick,100)}
- if(play)play.addEventListener("click",function(){playing?stop(msg.paused):start()});
- var prev=tour.querySelector("[data-tour-prev]"),next=tour.querySelector("[data-tour-next]");
- if(prev)prev.addEventListener("click",function(){stop(msg.paused);index=(index+slides.length-1)%slides.length;render()});
- if(next)next.addEventListener("click",function(){stop(msg.paused);index=(index+1)%slides.length;render()});
- d.addEventListener("visibilitychange",function(){if(d.hidden&&playing)stop(msg.paused)});
- render();
+
 })();
