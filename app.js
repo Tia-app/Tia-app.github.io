@@ -11,8 +11,8 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 (function(){
  var d=document,w=window,lang=(d.documentElement.lang||"fa").slice(0,2);
  var sample={
-  fa:{summary:["خلاصه‌ی گفتگو","جلسه فردا ساعت ۱۱ برگزار می‌شود. سارا طرح اولیه و تقسیم وظایف را بررسی می‌کند؛ فایل‌های مرجع امشب ارسال می‌شوند و خروجی نهایی پنج‌شنبه آماده خواهد شد."],translate:["ترجمه‌ی پیام نمونه","«برای جلسه‌ی فردا، بیایید پیش‌نویس اولیه را مرور کنیم و بعد وظایف هر نفر را مشخص کنیم.»"],transcript:["متن ویس نمونه","سلام، فقط یادآوری کنم که جلسه فردا ساعت یازده شروع می‌شود. لطفاً فایل‌های نهایی را قبل از جلسه در گروه بفرستید."]},
-  en:{summary:["Conversation summary","The meeting is tomorrow at 11. Sarah will review the first draft and assign tasks; reference files will be sent tonight and the final version is due Thursday."],translate:["Translation · Persian to English","The meeting starts tomorrow at 11. Please send the final files before the meeting."],transcript:["Sample voice transcription","Hi, just a reminder that tomorrow’s meeting starts at eleven. Please share the final files in the group before the meeting."]}
+  fa:{summary:["خلاصه‌ی گفتگو","جلسه فردا ساعت ۱۱ برگزار می‌شود. سارا طرح اولیه و تقسیم وظایف را بررسی می‌کند؛ فایل‌های مرجع امشب ارسال می‌شوند و خروجی نهایی پنج‌شنبه آماده خواهد شد."],translate:["ترجمه‌ی پیام امیر","من می‌توانم بخش طراحی را آماده کنم. لطفاً فایل‌های مرجع را تا امشب بفرستید."],transcript:["متن ویس نمونه","فایل‌ها رو امشب می‌فرستم؛ جلسه فردا ساعت یازده شروع می‌شه."]},
+  en:{summary:["Conversation summary","The meeting is tomorrow at 11. Sarah will review the first draft and assign tasks; reference files will be sent tonight and the final version is due Thursday."],translate:["Amir’s message · Persian","I can prepare the design section. Please share the reference files by tonight."],transcript:["Sample voice transcription","I’ll send the files tonight; the meeting starts tomorrow at eleven."]}
  };
  d.querySelectorAll("[data-demo-action]").forEach(function(btn){btn.addEventListener("click",function(){
   var pair=(sample[lang]||sample.fa)[btn.getAttribute("data-demo-action")];if(!pair)return;
