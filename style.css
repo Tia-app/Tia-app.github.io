@@ -242,3 +242,11 @@ html.js .rv.in{opacity:1;transform:none}
 @keyframes partyCake{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.12)}}
 @media(max-width:900px){.dls.dls-4{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.party-card,.party-cake{animation:none}}
+
+/* تازه‌ها */
+.nfs{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:28px}
+.nf{flex:1 1 280px;max-width:340px;text-align:center}
+.nf img{width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.9,.25,1.2)}
+.nf:hover img{transform:translateY(-10px) scale(1.03)}
+.nf h3{font-size:1.15rem}.nf p{color:var(--mu);font-size:.92rem;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.nf img{transition:none}.nf:hover img{transform:none}}
